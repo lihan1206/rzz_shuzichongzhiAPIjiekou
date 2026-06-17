@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理控制台 — 数字充值API接口服务系统</title>
+    <meta name="description" content="数字充值API接口服务系统后台管理控制台">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <!-- 身份验证守卫遮罩 -->
+    <div id="authGuard"
+        style="position:fixed;inset:0;background:#060b18;display:flex;align-items:center;justify-content:center;z-index:9999;">
+        <div style="text-align:center;">
+            <div
+                style="width:40px;height:40px;border:3px solid rgba(99,102,241,0.2);border-top-color:#6366f1;border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 16px;">
+            </div>
+            <p style="color:#475569;font-size:13px;">正在验证身份凭证...</p>
+        </div>
+    </div>
+
+    <div class="glow-bg">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div
+                    style="width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(99,102,241,0.4);flex-shrink:0;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="white" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 style="font-size:14px;font-weight:700;line-height:1.2;">数字充值API接口服务系统</h2>
+                    <p style="font-size:11px;color:var(--text-muted);margin-top:1px;">管理控制台</p>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-label">系统管理后台</li>
+                <li class="menu-item active" data-target="admin-dashboard">
+                    <a href="javascript:void(0)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9"></rect>
+                            <rect x="14" y="3" width="7" height="5"></rect>
+                            <rect x="14" y="12" width="7" height="9"></rect>
+                            <rect x="3" y="16" width="7" height="5"></rect>
+                        </svg>
+                        <span>业务数据看板</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-target="admin-orders">
+                    <a href="javascript:void(0)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                        <span>充值订单流水</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-target="admin-logs">
+                    <a href="javascript:void(0)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <span>接口监控日志</span>
+                    </a>
+                </li>
+
+                <li class="menu-label" style="margin-top:8px;">数据资源管理</li>
+                <li class="menu-item" data-target="product-manage">
+                    <a href="javascript:void(0)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                        </svg>
+                        <span>充值商品管理</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-target="developer-manage">
+                    <a href="javascript:void(0)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>开发者账号管理</span>
+                    </a>
+                </li>
+
+                <li class="menu-label" style="margin-top:8px;">开发者门户</li>
+                <li class="menu-item" data-target="api-docs">
+                    <a href="javascript:void(0)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <span>接口规范文档</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-target="api-sandbox">
+                    <a href="javascript:void(0)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                        <span>接口联调工具</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar"
+                        style="background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(168,85,247,0.2));border:1px solid rgba(99,102,241,0.3);">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="user-details">
+                        <span id="currentUserNickname">加载中...</span>
+                        <small id="currentUsername" style="color:var(--text-muted);font-size:11px;">验证中</small>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn" title="退出登录">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h3 id="sectionTitle">业务数据看板</h3>
+                </div>
+                <div class="header-actions">
+                    <div id="headerTime" style="font-size:12px;color:var(--text-muted);"></div>
+                    <button class="btn btn-secondary" style="font-size:12px;padding:8px 16px;"
+                        onclick="refreshCurrentView()">
+                        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        刷新数据
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+
+                <!-- 看板 -->
+                <section id="admin-dashboard" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <p>累计充值金额</p>
+                                <h2 id="statTotalAmount">—</h2>
+                            </div>
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor"
+                                    stroke-width="2" fill="none">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <p>已处理充值笔数</p>
+                                <h2 id="statTotalOrders">—</h2>
+                            </div>
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor"
+                                    stroke-width="2" fill="none">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg></div>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="stat-info">
+                                <p>API 网关成功率</p>
+                                <h2 id="statSuccessRate">—</h2>
+                            </div>
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor"
+                                    stroke-width="2" fill="none">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg></div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-info">
+                                <p>平均响应耗时</p>
+                                <h2 id="statAvgDuration">—</h2>
+                            </div>
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor"
+                                    stroke-width="2" fill="none">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg></div>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h4>最近充值交易流水</h4>
+                                <a href="javascript:void(0)" class="link-secondary" id="viewAllOrdersLink"
+                                    style="font-size:12px;font-weight:500;">查看全部 →</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>订单号</th>
+                                            <th>目标账户</th>
+                                            <th>充值商品</th>
+                                            <th>金额</th>
+                                            <th>状态</th>
+                                            <th>时间</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboardOrdersBody">
+                                        <tr>
+                                            <td colspan="6" style="text-align:center;padding:20px;"><span
+                                                    class="skeleton-line"></span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h4>充值类型额度占比</h4>
+                            </div>
+                            <div class="chart-container" id="categoryChartContainer">
+                                <div class="skeleton-line" style="height:30px;border-radius:8px;"></div>
+                                <div class="skeleton-line" style="height:30px;border-radius:8px;margin-top:16px;"></div>
+                                <div class="skeleton-line" style="height:30px;border-radius:8px;margin-top:16px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 充值订单流水 -->
+                <section id="admin-orders" class="view-section">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h4>充值订单流水</h4>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span id="ordersTotal" style="font-size:12px;color:var(--text-muted);"></span>
+                                <button class="btn btn-primary" style="font-size:13px;padding:8px 18px;"
+                                    onclick="openOrderModal()">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor"
+                                        stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    新增订单
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>交易订单编号</th>
+                                        <th>来源 AppKey</th>
+                                        <th>充值账号</th>
+                                        <th>商品名称</th>
+                                        <th>金额</th>
+                                        <th>状态</th>
+                                        <th>失败原因</th>
+                                        <th>创建时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminOrdersBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="ordersPagination"></div>
+                    </div>
+                </section>
+
+                <!-- 接口监控日志 -->
+                <section id="admin-logs" class="view-section">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h4>接口监控日志</h4>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span id="logsTotal" style="font-size:12px;color:var(--text-muted);"></span>
+                                <button class="btn btn-danger-outline" style="font-size:12px;padding:6px 14px;"
+                                    onclick="confirmClearLogs()">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor"
+                                        stroke-width="2" fill="none">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6l-1 14H6L5 6"></path>
+                                        <path d="M10 11v6"></path>
+                                        <path d="M14 11v6"></path>
+                                        <path d="M9 6V4h6v2"></path>
+                                    </svg>
+                                    清空全部
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>请求时间</th>
+                                        <th>客户端 IP</th>
+                                        <th>请求路径</th>
+                                        <th>HTTP 状态</th>
+                                        <th>耗时</th>
+                                        <th>响应摘要</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminLogsBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="logsPagination"></div>
+                    </div>
+                </section>
+
+                <!-- 充值商品管理 CRUD -->
+                <section id="product-manage" class="view-section">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h4>充值商品管理</h4>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span id="productsTotal" style="font-size:12px;color:var(--text-muted);"></span>
+                                <button class="btn btn-primary" style="font-size:13px;padding:8px 18px;"
+                                    onclick="openProductModal()">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor"
+                                        stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    新增商品
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>商品ID</th>
+                                        <th>商品名称</th>
+                                        <th>面值</th>
+                                        <th>分类</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productManageBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="productsPagination"></div>
+                    </div>
+                </section>
+
+                <!-- 开发者账号管理 CRUD -->
+                <section id="developer-manage" class="view-section">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h4>开发者账号管理</h4>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span id="developersTotal" style="font-size:12px;color:var(--text-muted);"></span>
+                                <button class="btn btn-primary" style="font-size:13px;padding:8px 18px;"
+                                    onclick="openDevModal()">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor"
+                                        stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    新增开发者
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>AppKey</th>
+                                        <th>应用名称</th>
+                                        <th>AppSecret</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="developerManageBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="developersPagination"></div>
+                    </div>
+                </section>
+
+                <!-- 接口文档 -->
+                <section id="api-docs" class="view-section">
+                    <div class="panel-card">
+                        <div class="docs-layout">
+                            <div class="doc-section">
+                                <h4>一、网关接口基本信息</h4>
+                                <p>数字商品直充核心网关接口，用于接入方系统发起话费、视频会员、游戏礼品充值指令。</p>
+                                <table>
+                                    <tr>
+                                        <td style="font-weight:600;width:120px;">接口路径：</td>
+                                        <td><code>/api/recharge</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight:600;">请求方法：</td>
+                                        <td><code>POST</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight:600;">数据格式：</td>
+                                        <td><code>application/json; charset=utf-8</code></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="doc-section">
+                                <h4>二、请求参数规范</h4>
+                                <div class="table-responsive">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>参数名</th>
+                                                <th>类型</th>
+                                                <th>必须</th>
+                                                <th>参数描述</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>appKey</code></td>
+                                                <td>String</td>
+                                                <td>是</td>
+                                                <td>合作方开发者唯一应用标识。</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>userId</code></td>
+                                                <td>String</td>
+                                                <td>是</td>
+                                                <td>充值接收目标账户（手机号、游戏账号等）。</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>productId</code></td>
+                                                <td>String</td>
+                                                <td>是</td>
+                                                <td>虚拟商品唯一代码，如 <code>SP_PHONE_CN_50</code>。</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>amount</code></td>
+                                                <td>BigDecimal</td>
+                                                <td>是</td>
+                                                <td>充值面额，大于零，最多两位小数。</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>timestamp</code></td>
+                                                <td>Long</td>
+                                                <td>是</td>
+                                                <td>UNIX 毫秒时间戳（防重放攻击）。</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>sign</code></td>
+                                                <td>String</td>
+                                                <td>是</td>
+                                                <td>32位 MD5 数据完整性校验签名。</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="doc-section">
+                                <h4>三、安全签名算法</h4>
+                                <p>签名原始串格式：</p>
+                                <pre><code>appKey={appKey}&userId={userId}&productId={productId}&amount={amount}&timestamp={timestamp}&appSecret={appSecret}</code></pre>
+                                <p>对原始串进行 <strong>MD5</strong> 计算，得到 32 位十六进制小写字符串即为 <code>sign</code>。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 接口调试沙箱 -->
+                <section id="api-sandbox" class="view-section">
+                    <div class="sandbox-grid">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h4>网关报文构建器</h4>
+                            </div>
+                            <form id="sandboxForm" class="sandbox-form">
+                                <div class="form-group"><label for="sbAppKey">开发者 AppKey</label>
+                                    <div class="input-wrapper"><select id="sbAppKey" required></select></div>
+                                </div>
+                                <div class="form-group"><label for="sbAppSecret">AppSecret（仅用于本地签名计算）</label>
+                                    <div class="input-wrapper"><input type="text" id="sbAppSecret" readonly></div>
+                                </div>
+                                <div class="form-group"><label for="sbUserId">充值接收账号 (userId)</label>
+                                    <div class="input-wrapper"><input type="text" id="sbUserId" value="13800138000"
+                                            required></div>
+                                </div>
+                                <div class="form-group"><label for="sbProduct">充值商品 (productId)</label>
+                                    <div class="input-wrapper"><select id="sbProduct" required></select></div>
+                                </div>
+                                <div class="form-group"><label for="sbAmount">充值金额</label>
+                                    <div class="input-wrapper"><input type="number" id="sbAmount" value="50.00"
+                                            step="0.01" min="0.01" required></div>
+                                </div>
+                                <div class="form-group"><label>待签名原始串</label>
+                                    <pre
+                                        style="margin:4px 0;padding:10px;font-size:11px;"><code id="sbRawSignStr" style="word-break:break-all;white-space:pre-wrap;">-</code></pre>
+                                </div>
+                                <div class="form-group"><label>MD5 签名值 (sign)</label>
+                                    <pre
+                                        style="margin:4px 0;padding:10px;font-size:11px;"><code id="sbSignMD5" style="color:var(--color-success);">-</code></pre>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block"
+                                    id="sbSendBtn"><span>提交充值网关请求</span><svg viewBox="0 0 24 24" width="16" height="16"
+                                        stroke="currentColor" stroke-width="2" fill="none">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg></button>
+                            </form>
+                        </div>
+                        <div class="debugger-console">
+                            <div class="console-header"><span>报文通信监视器</span><span
+                                    style="font-weight:600;color:var(--color-success);" id="sbStatusText">IDLE</span>
+                            </div>
+                            <div class="console-body" id="consoleBody">
+                                <div class="console-placeholder">点击左侧构建器提交后，网关数据交互详情将展示于此。</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================
+         通用模态框
+    ============================= -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-box" id="modalBox">
+            <div class="modal-header">
+                <h3 id="modalTitle">标题</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态内容 -->
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+                <button class="btn btn-primary" id="modalConfirmBtn" onclick="modalConfirmAction()">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认弹窗 -->
+    <div id="confirmOverlay" class="modal-overlay" onclick="closeConfirm()">
+        <div class="modal-box" style="max-width:440px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="confirmTitle">确认操作</h3>
+                <button class="modal-close" onclick="closeConfirm()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex;align-items:flex-start;gap:16px;padding:8px 0;">
+                    <div
+                        style="width:40px;height:40px;border-radius:50%;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="#ef4444" stroke-width="2" fill="none">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <p id="confirmMessage" style="color:var(--text-primary);line-height:1.6;margin:0;"></p>
+                        <p style="color:var(--text-muted);font-size:12px;margin:8px 0 0;">此操作不可撤销，请谨慎确认。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConfirm()">取消</button>
+                <button class="btn btn-danger" id="confirmActionBtn">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 容器 -->
+    <div id="toastContainer"
+        style="position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none;">
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
